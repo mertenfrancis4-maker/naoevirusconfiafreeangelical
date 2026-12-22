@@ -1,111 +1,69 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090b12">
-  <title>Gerador de Calça Angelical</title>
-  <style>
-    :root { color-scheme: dark; --blue:#53c8ff; --purple:#a66bff; --pink:#ff5ca8; }
-    * { box-sizing:border-box }
-    body {
-      margin:0; min-height:100vh; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-      color:#f7f7ff; background:radial-gradient(ellipse at 50% 0%,#20204b 0,#101322 38%,#080a10 78%);
-      display:flex; justify-content:center; padding:28px 16px;
-    }
-    .page { width:min(100%,520px); text-align:center; }
-    .tag { display:inline-block; padding:7px 13px; border:1px solid #ffffff25; border-radius:999px; color:#c9c7ff; font-size:12px; letter-spacing:1.5px; font-weight:800; }
-    h1 { font-size:clamp(32px,8vw,48px); line-height:1.04; margin:20px 0 10px; letter-spacing:-1.8px; }
-    h1 span { color:var(--blue); text-shadow:0 0 25px #53c8ff55; }
-    .sub { color:#b8bdd1; line-height:1.6; margin:0 auto 24px; max-width:390px; }
-    .card { background:linear-gradient(145deg,#171b2b,#101321); border:1px solid #ffffff20; border-radius:24px; padding:22px; box-shadow:0 20px 70px #0008; }
-    .pants-wrap { height:220px; display:grid; place-items:center; margin:4px auto 15px; }
-    .pants { position:relative; width:156px; height:194px; filter:drop-shadow(0 12px 18px #0008); }
-    .waist { position:absolute; top:0; left:9px; width:138px; height:29px; border-radius:8px 8px 4px 4px; background:linear-gradient(90deg,#2877d9,#54bfff,#2877d9); border:2px solid #9bdcff; }
-    .leg { position:absolute; top:24px; height:166px; width:67px; background:linear-gradient(90deg,#1553a7,#328de9 55%,#174f9d); border:2px solid #8bd2ff; }
-    .leg.left { left:10px; clip-path:polygon(0 0,100% 0,91% 100%,0 100%); border-radius:0 0 5px 8px; }
-    .leg.right { right:10px; clip-path:polygon(0 0,100% 0,100% 100%,9% 100%); border-radius:0 0 8px 5px; }
-    .check { position:absolute; top:33px; left:12px; width:22px; height:22px; background:conic-gradient(#f3e9cf 25%,#bca98b 0 50%,#f3e9cf 0 75%,#bca98b 0); background-size:22px 22px; border:1px solid #fff8; }
-    .check.two { left:auto; right:12px; }
-    .shine { position:absolute; inset:0; background:linear-gradient(110deg,transparent 25%,#ffffff35 45%,transparent 65%); animation:shine 3s infinite; }
-    @keyframes shine { from{transform:translateX(-100%)} to{transform:translateX(100%)} }
-    .status { color:#c4c9dd; font-size:14px; min-height:22px; margin:12px 0 8px; }
-    .bar { height:10px; border-radius:99px; background:#ffffff16; overflow:hidden; margin:12px 0 18px; }
-    .fill { width:0%; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--purple),var(--blue),#8affd2); transition:width .15s; }
-    button { width:100%; border:0; border-radius:14px; padding:16px 18px; color:#07101c; font-size:16px; font-weight:900; background:linear-gradient(100deg,#68d8ff,#a58aff); cursor:pointer; box-shadow:0 8px 26px #5c9dff35; }
-    button:disabled { opacity:.65; cursor:wait; }
-    .result { display:none; margin-top:18px; padding:18px; border-radius:16px; background:#28203d; border:1px solid #bd8bff66; animation:pop .35s ease-out; }
-    .result strong { display:block; color:#ffb4da; font-size:25px; margin-bottom:8px; }
-    .result p { color:#e2d9f4; line-height:1.5; margin:0; }
-    @keyframes pop { from{transform:scale(.92);opacity:0} to{transform:scale(1);opacity:1} }
-    .fine { color:#7f879e; font-size:11px; line-height:1.5; margin:18px 12px 0; }
-    .again { display:none; margin-top:12px; background:#252b40; color:#fff; box-shadow:none; border:1px solid #ffffff20; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b12">
+<title>Gerador de Calça Angelical</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:25px 16px;display:grid;place-items:center;background:radial-gradient(ellipse at top,#25204c,#090b12 70%);color:#fff;font-family:Arial,sans-serif;text-align:center}.wrap{width:min(100%,500px)}.tag{color:#b9b8ff;font-size:12px;font-weight:bold;letter-spacing:2px}h1{font-size:clamp(30px,8vw,44px);margin:16px 0 8px}h1 span{color:#62d4ff}.sub{color:#c3c5d6;line-height:1.5}.card{margin-top:22px;padding:22px;border:1px solid #ffffff28;border-radius:22px;background:#171a2a;box-shadow:0 18px 55px #0008}.pants{height:205px;width:160px;margin:0 auto 12px;position:relative;filter:drop-shadow(0 12px 14px #0008)}.waist{position:absolute;top:5px;left:10px;width:140px;height:30px;border:2px solid #9fe4ff;border-radius:7px;background:linear-gradient(90deg,#1454a8,#5bcaff,#1454a8)}.leg{position:absolute;top:32px;width:68px;height:165px;border:2px solid #8edaff;background:linear-gradient(90deg,#164b98,#368fe8,#174d9b)}.left{left:10px;clip-path:polygon(0 0,100% 0,90% 100%,0 100%)}.right{right:10px;clip-path:polygon(0 0,100% 0,100% 100%,10% 100%)}.status{min-height:22px;color:#d3d5e5;font-size:14px}.bar{height:10px;background:#ffffff1c;border-radius:20px;overflow:hidden;margin:12px 0 18px}.fill{height:100%;width:0;background:linear-gradient(90deg,#a66bff,#53c8ff);transition:width .2s}button{width:100%;padding:16px;border:0;border-radius:13px;background:linear-gradient(100deg,#67d8ff,#aa8aff);color:#09101c;font-weight:900;font-size:16px;cursor:pointer}.result{display:none;margin-top:18px;padding:18px;border-radius:15px;background:#30203d;border:1px solid #d58cff66;line-height:1.5}.result strong{display:block;color:#ffb7dd;font-size:23px;margin-bottom:9px}.again{display:none;margin-top:12px;background:#30364d;color:white;border:1px solid #ffffff25}.fine{font-size:11px;color:#8990a8;line-height:1.5;margin:17px 8px}
+</style>
 </head>
 <body>
-  <main class="page">
-    <div class="tag">🔥 EVENTO EXCLUSIVO • FREE FIRE 🔥</div>
-    <h1>GERADOR DE <span>ANGELICAL</span></h1>
-    <p class="sub">Será que você tem sorte para desbloquear a lendária Calça Angelical de graça?</p>
-
-    <section class="card">
-      <div class="pants-wrap" aria-label="Ilustração estilizada de uma calça azul">
-        <div class="pants">
-          <div class="waist"></div>
-          <div class="leg left"></div><div class="leg right"></div>
-          <div class="check"></div><div class="check two"></div>
-          <div class="shine"></div>
-        </div>
-      </div>
-      <div class="status" id="status">Pronto para testar sua sorte?</div>
-      <div class="bar"><div class="fill" id="fill"></div></div>
-      <button id="go" onclick="generate()">🎁 GERAR MINHA ANGELICAL</button>
-      <div class="result" id="result">
-        <strong>KKKKKK VOCÊ CAIU! 😂</strong>
-        <p>A única coisa que você desbloqueou foi essa pegadinha.<br>Relaxa: não acessamos sua conta e não pedimos nenhum dado!</p>
-      </div>
-      <button class="again" id="again" onclick="resetGame()">Tentar de novo</button>
-    </section>
-    <p class="fine">Brincadeira feita por fãs. Este site não é oficial, não tem ligação com Garena/Free Fire e não oferece itens ou diamantes reais. Nunca informe sua senha.</p>
-  </main>
-  <script>
-    let timer;
-    function generate() {
-      const btn = document.getElementById('go');
-      const status = document.getElementById('status');
-      const fill = document.getElementById('fill');
-      const result = document.getElementById('result');
-      const again = document.getElementById('again');
-      let progress = 0;
-      btn.disabled = true;
-      btn.textContent = '⏳ PROCESSANDO...';
-      result.style.display = 'none';
-      again.style.display = 'none';
-      const messages = [
-        'Conectando ao servidor da sorte...',
-        'Procurando uma Angelical no inventário...',
-        'Verificando seu nível de humildade...',
-        'Quase lá... não feche a página!'
-      ];
-      status.textContent = messages[0];
-      timer = setInterval(() => {
-        progress += Math.floor(Math.random() * 8) + 4;
-        if (progress > 100) progress = 100;
-        fill.style.width = progress + '%';
-        status.textContent = messages[Math.min(3, Math.floor(progress / 26))];
-        if (progress >= 100) {
-          clearInterval(timer);
-          status.textContent = 'Resultado encontrado!';
-          btn.style.display = 'none';
-          result.style.display = 'block';
-          again.style.display = 'block';
-        }
-      }, 260);
-    }
-    function resetGame() {
-      clearInterval(timer);
-      document.getElementById('fill').style.width = '0%';
-      document.getElementById('status').textContent = 'Pronto para testar sua sorte?';
-      document.getElementById('result').style.display = 'none';
-      document.getElementById('again').style.display = 'none';
-      const btn =
+<main class="wrap">
+<div class="tag">🔥 EVENTO EXCLUSIVO • BRINCADEIRA 🔥</div>
+<h1>GERADOR DE <span>ANGELICAL</span></h1>
+<p class="sub">Será que você tem sorte para desbloquear a lendária Calça Angelical?</p>
+<section class="card">
+<div class="pants" aria-label="Ilustração de calça azul"><div class="waist"></div><div class="leg left"></div><div class="leg right"></div></div>
+<div class="status" id="status">Pronto para testar sua sorte?</div>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<button id="go" type="button">🎁 GERAR MINHA ANGELICAL</button>
+<div class="result" id="result"><strong>Se você caiu nisso saiba que você é extremamente Chico bento hahahaha</strong>Assinado: 27933989099s</div>
+<button class="again" id="again" type="button">Tentar de novo</button>
+</section>
+<p class="fine">Brincadeira de fã. Este site não é oficial e não oferece itens ou diamantes reais. Nunca informe sua senha.</p>
+</main>
+<script>
+(function(){
+ const go=document.getElementById('go');
+ const again=document.getElementById('again');
+ const status=document.getElementById('status');
+ const fill=document.getElementById('fill');
+ const result=document.getElementById('result');
+ let timer=null;
+ function reset(){
+   if(timer) clearInterval(timer);
+   fill.style.width='0%';
+   status.textContent='Pronto para testar sua sorte?';
+   result.style.display='none';
+   again.style.display='none';
+   go.style.display='block';
+   go.disabled=false;
+   go.textContent='🎁 GERAR MINHA ANGELICAL';
+ }
+ go.addEventListener('click',function(){
+   if(go.disabled) return;
+   go.disabled=true;
+   go.textContent='⏳ PROCESSANDO...';
+   status.textContent='Conectando ao servidor da sorte...';
+   let progress=0;
+   const messages=['Conectando ao servidor da sorte...','Procurando uma Angelical...','Verificando sua sorte...','Quase lá...'];
+   timer=setInterval(function(){
+     progress=Math.min(100,progress+10);
+     fill.style.width=progress+'%';
+     status.textContent=messages[Math.min(3,Math.floor(progress/30))];
+     if(progress>=100){
+       clearInterval(timer);
+       status.textContent='Resultado encontrado!';
+       go.style.display='none';
+       result.style.display='block';
+       again.style.display='block';
+     }
+   },250);
+ });
+ again.addEventListener('click',reset);
+})();
+</script>
+</body>
+</html>
